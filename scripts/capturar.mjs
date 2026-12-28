@@ -22,7 +22,9 @@ const contexto = await navegador.newContext({
 });
 
 const falhas = [];
+const so = process.argv.slice(2); // opcional: npm run capturas -- tela8.png tela9.png
 const tarefa = async (arquivos, fn) => {
+  if (so.length && arquivos[0] !== 'login' && !arquivos.some((a) => so.includes(a))) return;
   const pagina = await contexto.newPage();
   try {
     await fn(pagina, async (alvo, arquivo, opcoes = {}) => {
@@ -97,7 +99,7 @@ await Promise.all([
   }),
 ]);
 
-const internas = ['tela2.png', 'tela3.png', 'tela4.png', 'tela5.png'];
+const internas = ['tela2.png', 'tela3.png', 'tela4.png', 'tela6.png', 'tela7.png', 'tela8.png'];
 if (email && senha) {
   await tarefa(['login'], async (p) => {
     await abrir(p, '/');
@@ -139,12 +141,36 @@ if (email && senha) {
         await esconderContador(p);
         await foto(p, 'tela4.png');
       }),
-      tarefa(['tela5.png'], async (p, foto) => {
+      tarefa(['tela6.png'], async (p, foto) => {
+        await abrir(p, '/games');
+        await p.getByText('Grand Theft Auto V').first().waitFor({timeout: 30_000});
+        await imagensProntas(p);
+        await p.waitForTimeout(1500);
+        await esconderContador(p);
+        await foto(p, 'tela6.png');
+      }),
+      tarefa(['tela7.png'], async (p, foto) => {
+        await abrir(p, '/books');
+        await p.getByText('Frankenstein').first().waitFor({timeout: 30_000});
+        await p.mouse.move(195, 600);
+        await p.mouse.wheel(0, 620);
+        await p.waitForTimeout(2500);
+        await imagensProntas(p);
+        await esconderContador(p);
+        await foto(p, 'tela7.png');
+      }),
+      // Formulário "Criar sala" só preenchido: nunca clica em "Criar e entrar".
+      tarefa(['tela8.png'], async (p, foto) => {
         await abrir(p, '/rooms');
         await p.getByText('Entrar na sala').first().waitFor({timeout: 30_000});
-        await p.waitForTimeout(2000);
+        await p.getByText('Criar sala', {exact: true}).first().click();
+        const modal = p.getByRole('dialog');
+        await modal.getByPlaceholder(/lançamento de sexta/).fill('Resenha & Game da Nova Geração');
+        await modal.getByText('Games', {exact: true}).click({timeout: 8000});
+        await p.evaluate(() => document.activeElement?.blur());
+        await p.waitForTimeout(1500);
         await esconderContador(p);
-        await foto(p, 'tela5.png');
+        await foto(p, 'tela8.png');
       }),
     ]);
   }
@@ -153,7 +179,13 @@ if (email && senha) {
 }
 await navegador.close();
 
-const necessarias = ['tela1.png', 'card-disco.png', 'card-salas.png', ...internas];
+// As capturas sala-*.png vêm de uma sala real aberta uma única vez; não são refeitas aqui.
+const necessarias = [
+  'sala-lista.png',
+  'sala-palco.png',
+  'sala-controles.png',
+  'sala-chat.png',
+  'tela1.png', 'card-disco.png', 'card-salas.png', ...internas];
 const ausentes = necessarias.filter((a) => !existsSync(join(PUBLIC, a)));
 if (ausentes.length) {
   console.error(`Faltam telas em public/: ${ausentes.join(', ')}`);

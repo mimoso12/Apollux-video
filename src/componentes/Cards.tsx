@@ -16,7 +16,6 @@ const Card = ({arquivo, altura, largura, children}: {arquivo: string; altura: nu
 };
 
 export const ALTURA_DISCO = 458;
-export const ALTURA_SALAS = 261;
 
 /** Captura real do Disco Voador com o vinil girando e o equalizador vivo por cima. */
 export const CardDisco = ({largura}: {largura: number}) => {
@@ -48,18 +47,6 @@ export const CardDisco = ({largura}: {largura: number}) => {
           />
         );
       })}
-    </Card>
-  );
-};
-
-export const CardSalas = ({largura}: {largura: number}) => {
-  const f = useCurrentFrame();
-  const p = (f % 24) / 24;
-  return (
-    <Card arquivo="card-salas.png" altura={ALTURA_SALAS} largura={largura}>
-      <div
-        style={{position: 'absolute', left: 257 - 5, top: 37.5 - 5, width: 10, height: 10, borderRadius: '50%', border: `1.500px solid ${COR.lima}`, opacity: 1 - p, transform: `scale(${0.8 + p * 1.6})`}}
-      />
     </Card>
   );
 };

@@ -1,7 +1,8 @@
 """Gera public/narracao.mp3, public/narracao.srt e src/data/narracao.json a partir de roteiro.json.
 
-Cada cena é sintetizada separadamente com timestamps por palavra (o equivalente,
-pela API, ao --write-subtitles, que só entrega frases). As pausas entre cenas são exatas.
+O edge-tts não aceita SSML próprio (uma tag <break> seria lida em voz alta). Por isso cada
+frase é sintetizada separadamente, com seu próprio pitch, e as pausas entre frases e entre
+blocos são silêncios exatos inseridos na montagem. Os timestamps são por palavra.
 No roteiro, {legenda|fala} mostra um texto na legenda e fala outro.
 """
 import asyncio
@@ -18,8 +19,8 @@ import edge_tts
 from edge_tts.communicate import SSL_CTX
 
 RAIZ = Path(__file__).resolve().parent.parent
-ANTES, DEPOIS = 0.04, 0.16  # respiro preservado antes/depois da fala de cada cena
-MIN, MAX = 18.0, 22.0
+ANTES, DEPOIS = 0.04, 0.16  # respiro preservado antes/depois da fala de cada frase; já conta como parte da pausa
+MIN, MAX = 58.0, 65.0
 
 # O edge-tts só confia no certifi; aqui somamos a CA corporativa/proxy, se houver.
 if os.environ.get("SSL_CERT_FILE"):
@@ -38,12 +39,12 @@ def tokens(texto: str) -> list[tuple[str, str]]:
     return saida
 
 
-async def sintetizar(texto: str, voz: str, rate: str, destino: Path) -> list[dict]:
+async def sintetizar(texto: str, voz: str, rate: str, pitch: str, destino: Path) -> list[dict]:
     for tentativa in range(4):
         try:
             eventos, audio = [], b""
             com = edge_tts.Communicate(
-                texto, voz, rate=rate, boundary="WordBoundary",
+                texto, voz, rate=rate, pitch=pitch, boundary="WordBoundary",
                 proxy=os.environ.get("HTTPS_PROXY"),
             )
             async for parte in com.stream():
@@ -82,16 +83,23 @@ def srt_tempo(s: float) -> str:
 
 async def main() -> None:
     rot = json.loads((RAIZ / "roteiro.json").read_text("utf-8"))
-    cenas = rot["cenas"]
+    frases = [
+        {**f, "bloco": b["id"], "ultima": f is b["frases"][-1]} for b in rot["blocos"] for f in b["frases"]
+    ]
     with tempfile.TemporaryDirectory() as tmp:
-        arqs = [Path(tmp) / f"{c['id']}.mp3" for c in cenas]
-        toks = [tokens(c["texto"]) for c in cenas]
-        eventos = await asyncio.gather(*(
-            sintetizar(" ".join(f for _, f in t), rot["voz"], rot["rate"], a) for t, a in zip(toks, arqs)
-        ))
+        arqs = [Path(tmp) / f"{f['id']}.mp3" for f in frases]
+        toks = [tokens(f["texto"]) for f in frases]
+        fila = asyncio.Semaphore(5)
+
+        async def uma(frase, tk, arq):
+            async with fila:
+                fala = " ".join(x for _, x in tk)
+                return await sintetizar(fala, rot["voz"], rot["rate"], frase["pitch"], arq)
+
+        eventos = await asyncio.gather(*(uma(f, t, a) for f, t, a in zip(frases, toks, arqs)))
 
         cursor, saida, filtros = 0.15, [], []
-        for n, (cena, t, ev) in enumerate(zip(cenas, toks, eventos)):
+        for n, (cena, t, ev) in enumerate(zip(frases, toks, eventos)):
             pal = alinhar(t, ev)
             corte = max(0.0, pal[0]["i"] - ANTES)
             fim = pal[-1]["f"] + DEPOIS
@@ -103,18 +111,21 @@ async def main() -> None:
             )
             saida.append({
                 "id": cena["id"],
+                "bloco": cena["bloco"],
                 "palavras": [
                     {"texto": p["texto"], "inicio": round(p["i"] + desl, 3), "fim": round(p["f"] + desl, 3)}
                     for p in pal
                 ],
             })
-            cursor += fim - corte + rot["pausa"]
-        total = max(MIN, cursor - rot["pausa"] + rot["final"])
-        if total > MAX:
-            sys.exit(f"Vídeo ficaria com {total:.1f}s (máximo {MAX:.0f}s). Encurte o roteiro.")
+            pausa = rot["pausaBloco"] if cena["ultima"] else rot["pausaFrase"]
+            fim_fala = cursor + fim - corte
+            cursor = fim_fala + pausa - ANTES - DEPOIS
+        total = fim_fala + rot["final"]
+        if not MIN <= total <= MAX:
+            sys.exit(f"Vídeo ficaria com {total:.1f}s (o alvo é {MIN:.0f} a {MAX:.0f}s). Ajuste o roteiro.")
 
-        grafo = ";".join(filtros) + ";" + "".join(f"[a{n}]" for n in range(len(cenas)))
-        grafo += (f"amix=inputs={len(cenas)}:normalize=0:duration=longest,"
+        grafo = ";".join(filtros) + ";" + "".join(f"[a{n}]" for n in range(len(frases)))
+        grafo += (f"amix=inputs={len(frases)}:normalize=0:duration=longest,"
                   "loudnorm=I=-15:TP=-1.5:LRA=7,aresample=48000[o]")
         ent = [x for a in arqs for x in ("-i", str(a))]
         subprocess.run(["ffmpeg", "-v", "error", "-y", *ent, "-filter_complex", grafo, "-map", "[o]",

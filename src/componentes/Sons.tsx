@@ -1,31 +1,63 @@
 import {Audio, Sequence, staticFile} from 'remotion';
 import {inicioCena, quandoFala} from '../tempo';
+import {MARCOS_POST as P} from './DemoPost';
 
 type Som = 'whoosh' | 'whoosh-longo' | 'clique' | 'pop' | 'impacto' | 'brilho';
+type Evento = [quadro: number, som: Som, volume: number];
+
+const J = (p: string) => quandoFala('jogar', p);
+const U = (p: string): Evento => [quandoFala('universos', p) - 6, 'whoosh', 0.11];
 
 // Volumes baixos de propósito: a narração sempre fica na frente.
-const EVENTOS: [quadro: number, som: Som, volume: number][] = [
-  ...(['cinema', 'música', 'games', 'livros'] as const).map(
-    (p): [number, Som, number] => [quandoFala('gancho', p) - 2, 'pop', 0.16],
-  ),
-  [quandoFala('gancho', 'sozinho') - 1, 'impacto', 0.32],
-  [inicioCena('apresentacao') - 12, 'whoosh-longo', 0.2],
-  [inicioCena('apresentacao') + 4, 'brilho', 0.1],
-  [quandoFala('apresentacao', 'rede') - 6, 'whoosh', 0.18],
-  [inicioCena('disco') - 5, 'whoosh', 0.18],
-  [inicioCena('disco') + 10, 'clique', 0.2],
-  [quandoFala('disco', 'junto') - 2, 'pop', 0.15],
-  [inicioCena('cinema') - 5, 'whoosh', 0.18],
-  [quandoFala('cinema', 'quem') - 4, 'pop', 0.13],
-  [quandoFala('cinema', 'agora') - 2, 'clique', 0.25],
-  [inicioCena('salas') - 5, 'whoosh', 0.18],
-  [quandoFala('salas', 'voz') - 2, 'pop', 0.15],
-  [quandoFala('salas', 'vídeo') - 2, 'pop', 0.15],
-  [inicioCena('cta') - 10, 'whoosh-longo', 0.2],
-  [inicioCena('cta') + 6, 'impacto', 0.22],
-  [quandoFala('cta', 'link') - 2, 'pop', 0.14],
-  [quandoFala('cta', 'crie') - 2, 'clique', 0.25],
-  [quandoFala('cta', 'agora') + 6, 'brilho', 0.13],
+const EVENTOS: Evento[] = [
+  [quandoFala('passado', 'pararam'), 'impacto', 0.2],
+  ...[0, 1, 2, 3, 4, 5, 6].map((i): Evento => [quandoFala('ruido', 'muito') - 2 + i * 7, 'pop', 0.08]),
+  [quandoFala('ruido', 'sozinho') - 3, 'impacto', 0.3],
+  [inicioCena('marca') - 14, 'whoosh-longo', 0.2],
+  [quandoFala('marca', 'apollux') - 3, 'brilho', 0.1],
+  [quandoFala('marca', 'nova') - 3, 'impacto', 0.2],
+  [inicioCena('vivo') - 5, 'whoosh', 0.17],
+  U('música'), U('cinema'), U('games'), U('livros'), U('conversa'),
+  [inicioCena('disco') - 5, 'whoosh', 0.15],
+  [quandoFala('disco', 'play') + 3, 'clique', 0.25],
+  [quandoFala('disco', 'galera') - 3, 'pop', 0.15],
+  [inicioCena('jogar') - 5, 'whoosh', 0.15],
+  [J('junto') + 9, 'clique', 0.25],
+  [J('vivo') - 1, 'clique', 0.25],
+  [J('voz') - 2, 'pop', 0.15],
+  [J('vídeo') - 2, 'pop', 0.15],
+  [inicioCena('resenha') - 5, 'whoosh', 0.15],
+  [quandoFala('resenha', 'aplicativo') - 5, 'whoosh', 0.14],
+  [quandoFala('resenha', 'aplicativo') + 5, 'impacto', 0.18],
+  [inicioCena('saiu') - 5, 'whoosh', 0.15],
+  [quandoFala('saiu', 'game') - 6, 'whoosh', 0.11],
+  [quandoFala('saiu', 'livro') - 6, 'whoosh', 0.11],
+  [quandoFala('comenta', 'hora') - 8, 'pop', 0.13],
+  [quandoFala('comenta', 'agora'), 'clique', 0.25],
+  [inicioCena('post') - 5, 'whoosh', 0.15],
+  [P.abre, 'clique', 0.25],
+  // Teclado: um clique bem baixo a cada 3 quadros enquanto o texto é digitado.
+  ...Array.from({length: Math.floor((P.fimDigita - P.digita) / 3)}, (_, i): Evento => [P.digita + i * 3, 'clique', i % 2 ? 0.045 : 0.065]),
+  [P.abreTema, 'clique', 0.18],
+  [P.escolheTema, 'clique', 0.18],
+  [P.publica, 'clique', 0.3],
+  [P.publica + 8, 'whoosh', 0.17],
+  [P.publica + 12, 'brilho', 0.1],
+  ...P.respostas.map((q): Evento => [q, 'pop', 0.16]),
+  [inicioCena('controle') - 5, 'whoosh', 0.15],
+  [quandoFala('controle', 'experiência'), 'clique', 0.2],
+  [quandoFala('controle', 'você') + 4, 'clique', 0.2],
+  [inicioCena('vibe') - 5, 'whoosh-longo', 0.15],
+  ...[0, 1, 2, 3, 4, 5].map((i): Evento => [quandoFala('vibe', 'quer') - 8 + i * 6, 'pop', 0.09]),
+  [quandoFala('vibe', 'vibe') - 2, 'brilho', 0.11],
+  [inicioCena('comeco') - 12, 'whoosh-longo', 0.18],
+  [inicioCena('comeco') + 5, 'impacto', 0.22],
+  [quandoFala('comeco', 'entra') - 4, 'whoosh', 0.13],
+  [inicioCena('link') - 6, 'whoosh-longo', 0.16],
+  [quandoFala('link', 'apollux.com.br') - 5, 'pop', 0.16],
+  [quandoFala('link', 'link') - 8, 'clique', 0.25],
+  [quandoFala('link', 'link') - 2, 'pop', 0.14],
+  [quandoFala('link', 'bio') + 9, 'brilho', 0.12],
 ];
 
 export const Sons = () => (

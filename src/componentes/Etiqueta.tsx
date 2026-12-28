@@ -1,17 +1,16 @@
-import {spring, useCurrentFrame, useVideoConfig} from 'remotion';
+import {useCurrentFrame} from 'remotion';
+import {useMola} from '../animacao';
 import {COR, CORPO, SEGURA, TITULO} from '../tema';
 import {Icone, type NomeIcone} from './Icones';
 
-const useMola = (quadro: number, damping = 13) => {
-  const f = useCurrentFrame();
-  const {fps} = useVideoConfig();
-  return spring({frame: f - quadro, fps, config: {damping, stiffness: 190, mass: 0.7}});
-};
 
 /** Pílula flutuante que surge num quadro e fica oscilando. */
-export const Etiqueta = ({icone, texto, quadro, x, y, cheia}: {icone: NomeIcone; texto: string; quadro: number; x: number; y: number; cheia?: boolean}) => {
+export const Etiqueta = ({icone, texto, quadro, saida = Infinity, x, y, cheia}: {saida?: number; icone: NomeIcone; texto: string; quadro: number; x: number; y: number; cheia?: boolean}) => {
   const f = useCurrentFrame();
-  const s = useMola(quadro);
+  const mola = useMola();
+  const s = mola(quadro, 13, 190, 0.7);
+  if (f < quadro || f > saida + 8) return null;
+  const fora = Math.min(1, Math.max(0, (f - saida) / 7));
   return (
     <div
       style={{
@@ -31,7 +30,7 @@ export const Etiqueta = ({icone, texto, quadro, x, y, cheia}: {icone: NomeIcone;
         background: cheia ? COR.lima : '#18181B',
         border: `2px solid ${cheia ? COR.lima : COR.borda}`,
         boxShadow: '0 24px 60px rgba(0,0,0,0.7)',
-        opacity: Math.min(1, s * 2),
+        opacity: Math.min(1, s * 2) * (1 - fora),
         transform: `translate(-50%, ${Math.sin(f / 17 + x) * 9}px) scale(${s})`,
       }}
     >
@@ -44,8 +43,9 @@ export const Etiqueta = ({icone, texto, quadro, x, y, cheia}: {icone: NomeIcone;
 /** Título do recurso, no topo da área segura. */
 export const TituloCena = ({icone, texto, quadro, saida}: {icone: NomeIcone; texto: string; quadro: number; saida: number}) => {
   const f = useCurrentFrame();
-  const s = useMola(quadro, 17);
-  const fora = useMola(saida, 20);
+  const mola = useMola();
+  const s = mola(quadro, 17, 190, 0.7);
+  const fora = mola(saida, 20, 190, 0.7);
   if (f < quadro || f > saida + 12) return null;
   return (
     <div
@@ -60,7 +60,7 @@ export const TituloCena = ({icone, texto, quadro, saida}: {icone: NomeIcone; tex
         gap: 26,
         fontFamily: TITULO,
         fontWeight: 700,
-        fontSize: 96,
+        fontSize: texto.length > 13 ? 82 : 96,
         letterSpacing: '-0.04em',
         whiteSpace: 'nowrap',
         color: COR.texto,
@@ -68,7 +68,7 @@ export const TituloCena = ({icone, texto, quadro, saida}: {icone: NomeIcone; tex
         transform: `translateY(${(1 - s) * 70 - fora * 50}px)`,
       }}
     >
-      <Icone nome={icone} t={88} cor={COR.lima} />
+      <Icone nome={icone} t={texto.length > 13 ? 76 : 88} cor={COR.lima} />
       {texto}
     </div>
   );

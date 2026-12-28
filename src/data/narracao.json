@@ -1,318 +1,934 @@
 {
-  "duracao": 21.793,
+  "duracao": 63.488,
   "cenas": [
     {
-      "id": "gancho",
+      "id": "passado",
+      "bloco": "gancho",
       "palavras": [
         {
-          "texto": "Você",
+          "texto": "As",
           "inicio": 0.19,
-          "fim": 0.547
+          "fim": 0.34
         },
         {
-          "texto": "ainda",
-          "inicio": 0.559,
-          "fim": 0.857
+          "texto": "redes",
+          "inicio": 0.353,
+          "fim": 0.64
         },
         {
-          "texto": "vive",
-          "inicio": 0.869,
-          "fim": 1.095
+          "texto": "sociais",
+          "inicio": 0.652,
+          "fim": 1.103
         },
         {
-          "texto": "cinema,",
-          "inicio": 1.107,
-          "fim": 1.523
+          "texto": "antigas",
+          "inicio": 1.115,
+          "fim": 1.69
         },
         {
-          "texto": "música,",
-          "inicio": 1.738,
-          "fim": 2.131
+          "texto": "pararam",
+          "inicio": 1.703,
+          "fim": 2.127
         },
         {
-          "texto": "games",
-          "inicio": 2.369,
-          "fim": 2.714
+          "texto": "no",
+          "inicio": 2.14,
+          "fim": 2.252
         },
         {
-          "texto": "e",
-          "inicio": 2.726,
-          "fim": 2.833
-        },
-        {
-          "texto": "livros",
-          "inicio": 2.845,
-          "fim": 3.19
-        },
-        {
-          "texto": "sozinho?",
-          "inicio": 3.202,
-          "fim": 3.761
+          "texto": "tempo.",
+          "inicio": 2.265,
+          "fim": 2.665
         }
       ]
     },
     {
-      "id": "apresentacao",
+      "id": "ruido",
+      "bloco": "gancho",
       "palavras": [
         {
-          "texto": "Apollux",
-          "inicio": 4.101,
-          "fim": 4.637
+          "texto": "É",
+          "inicio": 3.015,
+          "fim": 3.127
         },
         {
-          "texto": "é",
-          "inicio": 4.649,
-          "fim": 4.828
+          "texto": "muito",
+          "inicio": 3.14,
+          "fim": 3.465
+        },
+        {
+          "texto": "ruído,",
+          "inicio": 3.477,
+          "fim": 3.89
+        },
+        {
+          "texto": "muito",
+          "inicio": 3.915,
+          "fim": 4.152
+        },
+        {
+          "texto": "algoritmo,",
+          "inicio": 4.165,
+          "fim": 4.802
+        },
+        {
+          "texto": "e",
+          "inicio": 5.015,
+          "fim": 5.077
+        },
+        {
+          "texto": "no",
+          "inicio": 5.09,
+          "fim": 5.19
+        },
+        {
+          "texto": "fim",
+          "inicio": 5.202,
+          "fim": 5.415
+        },
+        {
+          "texto": "você",
+          "inicio": 5.428,
+          "fim": 5.69
+        },
+        {
+          "texto": "tá",
+          "inicio": 5.702,
+          "fim": 5.815
+        },
+        {
+          "texto": "ali,",
+          "inicio": 5.827,
+          "fim": 6.053
+        },
+        {
+          "texto": "rolando",
+          "inicio": 6.102,
+          "fim": 6.502
         },
         {
           "texto": "a",
-          "inicio": 4.84,
-          "fim": 4.875
+          "inicio": 6.515,
+          "fim": 6.577
+        },
+        {
+          "texto": "tela",
+          "inicio": 6.59,
+          "fim": 6.827
+        },
+        {
+          "texto": "sozinho.",
+          "inicio": 6.84,
+          "fim": 7.428
+        }
+      ]
+    },
+    {
+      "id": "marca",
+      "bloco": "manifesto",
+      "palavras": [
+        {
+          "texto": "Por",
+          "inicio": 8.028,
+          "fim": 8.165
+        },
+        {
+          "texto": "isso",
+          "inicio": 8.178,
+          "fim": 8.428
+        },
+        {
+          "texto": "nasceu",
+          "inicio": 8.44,
+          "fim": 8.815
+        },
+        {
+          "texto": "a",
+          "inicio": 8.828,
+          "fim": 8.865
+        },
+        {
+          "texto": "Apollux,",
+          "inicio": 8.878,
+          "fim": 9.428
+        },
+        {
+          "texto": "a",
+          "inicio": 9.49,
+          "fim": 9.565
         },
         {
           "texto": "rede",
-          "inicio": 4.887,
-          "fim": 5.149
+          "inicio": 9.578,
+          "fim": 9.853
         },
         {
           "texto": "social",
-          "inicio": 5.161,
-          "fim": 5.613
+          "inicio": 9.865,
+          "fim": 10.353
+        },
+        {
+          "texto": "para",
+          "inicio": 10.365,
+          "fim": 10.528
+        },
+        {
+          "texto": "a",
+          "inicio": 10.54,
+          "fim": 10.578
+        },
+        {
+          "texto": "nova",
+          "inicio": 10.59,
+          "fim": 10.89
+        },
+        {
+          "texto": "geração.",
+          "inicio": 10.903,
+          "fim": 11.478
+        }
+      ]
+    },
+    {
+      "id": "vivo",
+      "bloco": "manifesto",
+      "palavras": [
+        {
+          "texto": "Um",
+          "inicio": 11.828,
+          "fim": 11.953
+        },
+        {
+          "texto": "espaço",
+          "inicio": 11.965,
+          "fim": 12.428
+        },
+        {
+          "texto": "vivo,",
+          "inicio": 12.44,
+          "fim": 12.84
         },
         {
           "texto": "em",
-          "inicio": 5.625,
-          "fim": 5.732
+          "inicio": 12.865,
+          "fim": 12.978
         },
         {
           "texto": "tempo",
-          "inicio": 5.744,
-          "fim": 6.018
+          "inicio": 12.99,
+          "fim": 13.29
         },
         {
-          "texto": "real",
-          "inicio": 6.03,
-          "fim": 6.351
+          "texto": "real,",
+          "inicio": 13.303,
+          "fim": 13.69
         },
         {
-          "texto": "pra",
-          "inicio": 6.363,
-          "fim": 6.494
+          "texto": "sem",
+          "inicio": 13.765,
+          "fim": 13.99
         },
         {
-          "texto": "viver",
-          "inicio": 6.506,
-          "fim": 6.792
+          "texto": "algoritmo",
+          "inicio": 14.003,
+          "fim": 14.578
         },
         {
-          "texto": "cultura",
-          "inicio": 6.804,
-          "fim": 7.232
+          "texto": "ultrapassado.",
+          "inicio": 14.59,
+          "fim": 15.378
+        }
+      ]
+    },
+    {
+      "id": "universos",
+      "bloco": "manifesto",
+      "palavras": [
+        {
+          "texto": "Música,",
+          "inicio": 15.728,
+          "fim": 16.253
         },
         {
-          "texto": "pop",
-          "inicio": 7.244,
-          "fim": 7.542
+          "texto": "cinema,",
+          "inicio": 16.29,
+          "fim": 16.828
         },
         {
-          "texto": "junto.",
-          "inicio": 7.554,
-          "fim": 7.947
+          "texto": "games,",
+          "inicio": 16.902,
+          "fim": 17.365
+        },
+        {
+          "texto": "livros",
+          "inicio": 17.428,
+          "fim": 17.765
+        },
+        {
+          "texto": "e",
+          "inicio": 17.777,
+          "fim": 17.89
+        },
+        {
+          "texto": "conversa,",
+          "inicio": 17.902,
+          "fim": 18.54
+        },
+        {
+          "texto": "tudo",
+          "inicio": 18.64,
+          "fim": 18.915
+        },
+        {
+          "texto": "no",
+          "inicio": 18.928,
+          "fim": 19.027
+        },
+        {
+          "texto": "mesmo",
+          "inicio": 19.04,
+          "fim": 19.365
+        },
+        {
+          "texto": "lugar.",
+          "inicio": 19.378,
+          "fim": 19.765
         }
       ]
     },
     {
       "id": "disco",
+      "bloco": "tour",
       "palavras": [
         {
-          "texto": "Ouça",
-          "inicio": 8.287,
-          "fim": 8.62
-        },
-        {
-          "texto": "música",
-          "inicio": 8.632,
-          "fim": 9.096
-        },
-        {
-          "texto": "junto",
-          "inicio": 9.108,
-          "fim": 9.418
-        },
-        {
-          "texto": "no",
-          "inicio": 9.43,
-          "fim": 9.537
+          "texto": "No",
+          "inicio": 20.365,
+          "fim": 20.515
         },
         {
           "texto": "Disco",
-          "inicio": 9.549,
-          "fim": 9.87
+          "inicio": 20.528,
+          "fim": 20.853
         },
         {
-          "texto": "Voador.",
-          "inicio": 9.882,
-          "fim": 10.322
-        }
-      ]
-    },
-    {
-      "id": "cinema",
-      "palavras": [
-        {
-          "texto": "Comente",
-          "inicio": 10.662,
-          "fim": 11.103
+          "texto": "Voador,",
+          "inicio": 20.865,
+          "fim": 21.365
         },
         {
-          "texto": "filmes",
-          "inicio": 11.115,
-          "fim": 11.412
+          "texto": "você",
+          "inicio": 21.428,
+          "fim": 21.715
         },
         {
-          "texto": "e",
-          "inicio": 11.424,
-          "fim": 11.543
+          "texto": "dá",
+          "inicio": 21.728,
+          "fim": 21.89
         },
         {
-          "texto": "séries",
-          "inicio": 11.555,
-          "fim": 11.972
+          "texto": "o",
+          "inicio": 21.903,
+          "fim": 21.965
         },
         {
-          "texto": "com",
-          "inicio": 11.984,
-          "fim": 12.15
-        },
-        {
-          "texto": "quem",
-          "inicio": 12.162,
-          "fim": 12.4
-        },
-        {
-          "texto": "tá",
-          "inicio": 12.412,
-          "fim": 12.555
-        },
-        {
-          "texto": "assistindo",
-          "inicio": 12.567,
-          "fim": 13.031
-        },
-        {
-          "texto": "agora.",
-          "inicio": 13.043,
-          "fim": 13.424
-        }
-      ]
-    },
-    {
-      "id": "salas",
-      "palavras": [
-        {
-          "texto": "Entre",
-          "inicio": 13.764,
-          "fim": 14.062
-        },
-        {
-          "texto": "em",
-          "inicio": 14.074,
-          "fim": 14.157
-        },
-        {
-          "texto": "salas",
-          "inicio": 14.169,
-          "fim": 14.502
-        },
-        {
-          "texto": "ao",
-          "inicio": 14.514,
-          "fim": 14.729
-        },
-        {
-          "texto": "vivo",
-          "inicio": 14.74,
-          "fim": 15.026
-        },
-        {
-          "texto": "com",
-          "inicio": 15.038,
-          "fim": 15.217
-        },
-        {
-          "texto": "voz",
-          "inicio": 15.229,
-          "fim": 15.431
+          "texto": "play",
+          "inicio": 21.978,
+          "fim": 22.29
         },
         {
           "texto": "e",
-          "inicio": 15.443,
-          "fim": 15.586
+          "inicio": 22.378,
+          "fim": 22.478
         },
         {
-          "texto": "vídeo.",
-          "inicio": 15.598,
-          "fim": 15.955
-        }
-      ]
-    },
-    {
-      "id": "cta",
-      "palavras": [
-        {
-          "texto": "Acesse",
-          "inicio": 16.295,
-          "fim": 16.795
+          "texto": "a",
+          "inicio": 22.49,
+          "fim": 22.553
         },
         {
-          "texto": "apollux.com.br",
-          "inicio": 16.807,
-          "fim": 18.616
+          "texto": "galera",
+          "inicio": 22.565,
+          "fim": 22.965
         },
         {
-          "texto": "pelo",
-          "inicio": 18.628,
-          "fim": 18.819
+          "texto": "ouve",
+          "inicio": 22.978,
+          "fim": 23.215
         },
         {
-          "texto": "link",
-          "inicio": 18.83,
-          "fim": 19.14
+          "texto": "junto,",
+          "inicio": 23.228,
+          "fim": 23.64
         },
         {
           "texto": "na",
-          "inicio": 19.152,
-          "fim": 19.247
+          "inicio": 23.703,
+          "fim": 23.84
         },
         {
-          "texto": "bio",
-          "inicio": 19.259,
-          "fim": 19.509
+          "texto": "mesma",
+          "inicio": 23.853,
+          "fim": 24.228
+        },
+        {
+          "texto": "hora.",
+          "inicio": 24.24,
+          "fim": 24.54
+        }
+      ]
+    },
+    {
+      "id": "jogar",
+      "bloco": "tour",
+      "palavras": [
+        {
+          "texto": "Quer",
+          "inicio": 24.89,
+          "fim": 25.078
+        },
+        {
+          "texto": "jogar",
+          "inicio": 25.09,
+          "fim": 25.465
+        },
+        {
+          "texto": "junto?",
+          "inicio": 25.478,
+          "fim": 25.978
+        },
+        {
+          "texto": "Abre",
+          "inicio": 26.24,
+          "fim": 26.528
+        },
+        {
+          "texto": "uma",
+          "inicio": 26.54,
+          "fim": 26.703
+        },
+        {
+          "texto": "sala",
+          "inicio": 26.715,
+          "fim": 26.99
+        },
+        {
+          "texto": "ao",
+          "inicio": 27.003,
+          "fim": 27.103
+        },
+        {
+          "texto": "vivo,",
+          "inicio": 27.115,
+          "fim": 27.528
+        },
+        {
+          "texto": "com",
+          "inicio": 27.565,
+          "fim": 27.765
+        },
+        {
+          "texto": "voz",
+          "inicio": 27.778,
+          "fim": 27.94
         },
         {
           "texto": "e",
-          "inicio": 19.521,
-          "fim": 19.592
+          "inicio": 27.953,
+          "fim": 28.103
         },
         {
-          "texto": "crie",
-          "inicio": 19.604,
-          "fim": 19.854
+          "texto": "vídeo,",
+          "inicio": 28.115,
+          "fim": 28.503
         },
         {
-          "texto": "sua",
-          "inicio": 19.866,
-          "fim": 20.092
+          "texto": "e",
+          "inicio": 28.54,
+          "fim": 28.603
         },
         {
-          "texto": "conta",
-          "inicio": 20.104,
-          "fim": 20.426
+          "texto": "chama",
+          "inicio": 28.615,
+          "fim": 28.953
+        },
+        {
+          "texto": "todo",
+          "inicio": 28.978,
+          "fim": 29.265
+        },
+        {
+          "texto": "mundo.",
+          "inicio": 29.278,
+          "fim": 29.678
+        }
+      ]
+    },
+    {
+      "id": "resenha",
+      "bloco": "tour",
+      "palavras": [
+        {
+          "texto": "Quer",
+          "inicio": 30.028,
+          "fim": 30.215
+        },
+        {
+          "texto": "só",
+          "inicio": 30.228,
+          "fim": 30.428
+        },
+        {
+          "texto": "fazer",
+          "inicio": 30.44,
+          "fim": 30.753
+        },
+        {
+          "texto": "resenha?",
+          "inicio": 30.765,
+          "fim": 31.378
+        },
+        {
+          "texto": "É",
+          "inicio": 31.64,
+          "fim": 31.765
+        },
+        {
+          "texto": "ali",
+          "inicio": 31.778,
+          "fim": 31.99
+        },
+        {
+          "texto": "mesmo,",
+          "inicio": 32.003,
+          "fim": 32.453
+        },
+        {
+          "texto": "sem",
+          "inicio": 32.615,
+          "fim": 32.84
+        },
+        {
+          "texto": "trocar",
+          "inicio": 32.853,
+          "fim": 33.24
+        },
+        {
+          "texto": "de",
+          "inicio": 33.253,
+          "fim": 33.328
+        },
+        {
+          "texto": "aplicativo.",
+          "inicio": 33.34,
+          "fim": 34.128
+        }
+      ]
+    },
+    {
+      "id": "saiu",
+      "bloco": "tour",
+      "palavras": [
+        {
+          "texto": "Saiu",
+          "inicio": 34.478,
+          "fim": 34.915
+        },
+        {
+          "texto": "filme,",
+          "inicio": 34.928,
+          "fim": 35.303
+        },
+        {
+          "texto": "série,",
+          "inicio": 35.328,
+          "fim": 35.778
+        },
+        {
+          "texto": "game",
+          "inicio": 35.815,
+          "fim": 36.14
+        },
+        {
+          "texto": "ou",
+          "inicio": 36.153,
+          "fim": 36.24
+        },
+        {
+          "texto": "livro",
+          "inicio": 36.253,
+          "fim": 36.565
+        },
+        {
+          "texto": "novo?",
+          "inicio": 36.578,
+          "fim": 37.015
+        }
+      ]
+    },
+    {
+      "id": "comenta",
+      "bloco": "tour",
+      "palavras": [
+        {
+          "texto": "Comenta",
+          "inicio": 37.365,
+          "fim": 37.778
+        },
+        {
+          "texto": "na",
+          "inicio": 37.79,
+          "fim": 37.928
+        },
+        {
+          "texto": "hora,",
+          "inicio": 37.94,
+          "fim": 38.228
+        },
+        {
+          "texto": "com",
+          "inicio": 38.253,
+          "fim": 38.415
+        },
+        {
+          "texto": "quem",
+          "inicio": 38.428,
+          "fim": 38.603
+        },
+        {
+          "texto": "tá",
+          "inicio": 38.615,
+          "fim": 38.74
+        },
+        {
+          "texto": "online",
+          "inicio": 38.753,
+          "fim": 39.153
         },
         {
           "texto": "agora.",
-          "inicio": 20.438,
-          "fim": 20.783
+          "inicio": 39.165,
+          "fim": 39.59
+        }
+      ]
+    },
+    {
+      "id": "post",
+      "bloco": "tour",
+      "palavras": [
+        {
+          "texto": "Quer",
+          "inicio": 39.94,
+          "fim": 40.128
+        },
+        {
+          "texto": "chamar",
+          "inicio": 40.14,
+          "fim": 40.503
+        },
+        {
+          "texto": "a",
+          "inicio": 40.515,
+          "fim": 40.565
+        },
+        {
+          "texto": "galera?",
+          "inicio": 40.578,
+          "fim": 41.153
+        },
+        {
+          "texto": "Escreve,",
+          "inicio": 41.415,
+          "fim": 42.015
+        },
+        {
+          "texto": "escolhe",
+          "inicio": 42.19,
+          "fim": 42.603
+        },
+        {
+          "texto": "o",
+          "inicio": 42.615,
+          "fim": 42.678
+        },
+        {
+          "texto": "tema,",
+          "inicio": 42.69,
+          "fim": 43.065
+        },
+        {
+          "texto": "e",
+          "inicio": 43.14,
+          "fim": 43.19
+        },
+        {
+          "texto": "publica.",
+          "inicio": 43.203,
+          "fim": 43.815
+        }
+      ]
+    },
+    {
+      "id": "resposta",
+      "bloco": "tour",
+      "palavras": [
+        {
+          "texto": "Pronto,",
+          "inicio": 44.165,
+          "fim": 44.578
+        },
+        {
+          "texto": "a",
+          "inicio": 44.79,
+          "fim": 44.853
+        },
+        {
+          "texto": "conversa",
+          "inicio": 44.865,
+          "fim": 45.403
+        },
+        {
+          "texto": "já",
+          "inicio": 45.415,
+          "fim": 45.553
+        },
+        {
+          "texto": "começa",
+          "inicio": 45.565,
+          "fim": 46.015
+        },
+        {
+          "texto": "na",
+          "inicio": 46.028,
+          "fim": 46.178
+        },
+        {
+          "texto": "hora.",
+          "inicio": 46.19,
+          "fim": 46.503
+        }
+      ]
+    },
+    {
+      "id": "controle",
+      "bloco": "comunidade",
+      "palavras": [
+        {
+          "texto": "Aqui,",
+          "inicio": 47.103,
+          "fim": 47.515
+        },
+        {
+          "texto": "quem",
+          "inicio": 47.603,
+          "fim": 47.765
+        },
+        {
+          "texto": "controla",
+          "inicio": 47.778,
+          "fim": 48.303
+        },
+        {
+          "texto": "a",
+          "inicio": 48.315,
+          "fim": 48.34
+        },
+        {
+          "texto": "experiência",
+          "inicio": 48.353,
+          "fim": 48.99
+        },
+        {
+          "texto": "é",
+          "inicio": 49.003,
+          "fim": 49.04
+        },
+        {
+          "texto": "você.",
+          "inicio": 49.053,
+          "fim": 49.49
+        }
+      ]
+    },
+    {
+      "id": "vibe",
+      "bloco": "comunidade",
+      "palavras": [
+        {
+          "texto": "Você",
+          "inicio": 49.84,
+          "fim": 50.115
+        },
+        {
+          "texto": "escolhe",
+          "inicio": 50.128,
+          "fim": 50.603
+        },
+        {
+          "texto": "o",
+          "inicio": 50.615,
+          "fim": 50.653
+        },
+        {
+          "texto": "que",
+          "inicio": 50.665,
+          "fim": 50.79
+        },
+        {
+          "texto": "quer",
+          "inicio": 50.803,
+          "fim": 51.003
+        },
+        {
+          "texto": "ver,",
+          "inicio": 51.015,
+          "fim": 51.278
+        },
+        {
+          "texto": "e",
+          "inicio": 51.403,
+          "fim": 51.465
+        },
+        {
+          "texto": "vive",
+          "inicio": 51.478,
+          "fim": 51.728
+        },
+        {
+          "texto": "o",
+          "inicio": 51.74,
+          "fim": 51.765
+        },
+        {
+          "texto": "momento",
+          "inicio": 51.778,
+          "fim": 52.215
+        },
+        {
+          "texto": "junto",
+          "inicio": 52.228,
+          "fim": 52.615
+        },
+        {
+          "texto": "com",
+          "inicio": 52.628,
+          "fim": 52.803
+        },
+        {
+          "texto": "quem",
+          "inicio": 52.815,
+          "fim": 52.978
+        },
+        {
+          "texto": "tem",
+          "inicio": 52.99,
+          "fim": 53.14
+        },
+        {
+          "texto": "a",
+          "inicio": 53.153,
+          "fim": 53.215
+        },
+        {
+          "texto": "mesma",
+          "inicio": 53.228,
+          "fim": 53.615
+        },
+        {
+          "texto": "vibe.",
+          "inicio": 53.628,
+          "fim": 54.053
+        }
+      ]
+    },
+    {
+      "id": "comeco",
+      "bloco": "cta",
+      "palavras": [
+        {
+          "texto": "A",
+          "inicio": 54.653,
+          "fim": 54.753
+        },
+        {
+          "texto": "Apollux",
+          "inicio": 54.765,
+          "fim": 55.278
+        },
+        {
+          "texto": "tá",
+          "inicio": 55.29,
+          "fim": 55.428
+        },
+        {
+          "texto": "só",
+          "inicio": 55.44,
+          "fim": 55.678
+        },
+        {
+          "texto": "começando.",
+          "inicio": 55.69,
+          "fim": 56.39
+        },
+        {
+          "texto": "Entra",
+          "inicio": 56.653,
+          "fim": 56.928
+        },
+        {
+          "texto": "agora,",
+          "inicio": 56.94,
+          "fim": 57.34
+        },
+        {
+          "texto": "logo",
+          "inicio": 57.503,
+          "fim": 57.765
+        },
+        {
+          "texto": "no",
+          "inicio": 57.778,
+          "fim": 57.865
+        },
+        {
+          "texto": "começo.",
+          "inicio": 57.878,
+          "fim": 58.428
+        }
+      ]
+    },
+    {
+      "id": "link",
+      "bloco": "cta",
+      "palavras": [
+        {
+          "texto": "Acessa",
+          "inicio": 58.778,
+          "fim": 59.24
+        },
+        {
+          "texto": "apollux.com.br,",
+          "inicio": 59.253,
+          "fim": 61.103
+        },
+        {
+          "texto": "pelo",
+          "inicio": 61.115,
+          "fim": 61.353
+        },
+        {
+          "texto": "link",
+          "inicio": 61.365,
+          "fim": 61.665
+        },
+        {
+          "texto": "na",
+          "inicio": 61.678,
+          "fim": 61.815
+        },
+        {
+          "texto": "bio.",
+          "inicio": 61.828,
+          "fim": 62.128
         }
       ]
     }

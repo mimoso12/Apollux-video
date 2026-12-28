@@ -66,7 +66,7 @@ jobs:
           dim out/capa.png | grep -q '^1080,1920'
           D=$(ffprobe -v error -show_entries format=duration -of csv=p=0 out/apollux-reels.mp4)
           echo "Duração: ${D}s"
-          awk -v d="$D" 'BEGIN {exit !(d >= 17.9 && d <= 22.1)}'
+          awk -v d="$D" 'BEGIN {exit !(d >= 57.9 && d <= 65.1)}'
 
       # archive: false entrega o arquivo direto, sem .zip (melhor para baixar no celular).
       - uses: actions/upload-artifact@v7
