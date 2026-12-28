@@ -143,7 +143,7 @@ export const Fusao = () => {
   );
 };
 
-const Vinil = ({t, giro}: {t: number; giro: number}) => (
+export const Vinil = ({t, giro}: {t: number; giro: number}) => (
   <div style={{position: 'relative', width: t, height: t, borderRadius: '50%', background: 'repeating-radial-gradient(circle, #0E0E10 0 1.1%, #1B1B1F 1.1% 1.35%)', boxShadow: '0 40px 90px rgba(0,0,0,0.8), 0 0 90px rgba(212,255,0,0.16)', border: '2px solid #2A2A2E', boxSizing: 'border-box'}}>
     <div style={{position: 'absolute', inset: 0, borderRadius: '50%', transform: `rotate(${giro}deg)`, background: 'conic-gradient(transparent 0 8%, rgba(255,255,255,0.16) 14%, transparent 21% 55%, rgba(255,255,255,0.12) 63%, transparent 71%)'}} />
     <div style={{position: 'absolute', inset: '33%', borderRadius: '50%', background: COR.lima, display: 'flex', alignItems: 'center', justifyContent: 'center', transform: `rotate(${giro}deg)`}}>

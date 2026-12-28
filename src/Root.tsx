@@ -4,6 +4,7 @@ import {Reels} from './Reels';
 import {ALTURA, FPS, LARGURA} from './tema';
 import {DURACAO} from './tempo';
 import {DURACAO_YT} from './youtube/tempo';
+import {Banner, BANNER} from './youtube/Banner';
 import {QUADROS_THUMB, Thumbnail} from './youtube/Thumbnail';
 import {YouTube} from './youtube/YouTube';
 
@@ -28,5 +29,6 @@ export const Root = () => (
     />
     {/* É uma imagem; tem duração só para poder congelar um quadro da demonstração do post. */}
     <Composition id="ThumbnailYouTube" component={Thumbnail} durationInFrames={QUADROS_THUMB} fps={FPS} width={1920} height={1080} />
+    <Composition id="BannerYouTube" component={Banner} durationInFrames={QUADROS_THUMB} fps={FPS} {...BANNER} />
   </>
 );

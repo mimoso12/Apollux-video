@@ -15,6 +15,7 @@
     "render": "npm run render:video && npm run render:capa",
     "render:video-youtube": "remotion render ApolluxYouTube out/apollux-youtube.mp4",
     "render:thumbnail": "remotion still ThumbnailYouTube out/thumbnail-youtube.png",
+    "render:banner": "remotion still BannerYouTube out/banner-youtube.png",
     "render:youtube": "npm run render:video-youtube && npm run render:thumbnail"
   },
   "dependencies": {
