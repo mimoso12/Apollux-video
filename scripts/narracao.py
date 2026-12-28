@@ -1,4 +1,6 @@
-"""Gera public/narracao.mp3, public/narracao.srt e src/data/narracao.json a partir de roteiro.json.
+"""Gera a narração, as legendas .srt e os tempos por palavra a partir de um roteiro.
+
+Uso: python3 scripts/narracao.py [roteiro.json | roteiro-youtube.json]
 
 O edge-tts não aceita SSML próprio (uma tag <break> seria lida em voz alta). Por isso cada
 frase é sintetizada separadamente, com seu próprio pitch, e as pausas entre frases e entre
@@ -20,7 +22,6 @@ from edge_tts.communicate import SSL_CTX
 
 RAIZ = Path(__file__).resolve().parent.parent
 ANTES, DEPOIS = 0.04, 0.16  # respiro preservado antes/depois da fala de cada frase; já conta como parte da pausa
-MIN, MAX = 58.0, 65.0
 
 # O edge-tts só confia no certifi; aqui somamos a CA corporativa/proxy, se houver.
 if os.environ.get("SSL_CERT_FILE"):
@@ -82,7 +83,9 @@ def srt_tempo(s: float) -> str:
 
 
 async def main() -> None:
-    rot = json.loads((RAIZ / "roteiro.json").read_text("utf-8"))
+    arquivo = sys.argv[1] if len(sys.argv) > 1 else "roteiro.json"
+    rot = json.loads((RAIZ / arquivo).read_text("utf-8"))
+    nome, minimo, maximo = rot["saida"], rot["duracaoMin"], rot["duracaoMax"]
     frases = [
         {**f, "bloco": b["id"], "ultima": f is b["frases"][-1]} for b in rot["blocos"] for f in b["frases"]
     ]
@@ -121,20 +124,21 @@ async def main() -> None:
             fim_fala = cursor + fim - corte
             cursor = fim_fala + pausa - ANTES - DEPOIS
         total = fim_fala + rot["final"]
-        if not MIN <= total <= MAX:
-            sys.exit(f"Vídeo ficaria com {total:.1f}s (o alvo é {MIN:.0f} a {MAX:.0f}s). Ajuste o roteiro.")
+        if not minimo <= total <= maximo:
+            sys.exit(f"Vídeo ficaria com {total:.1f}s (o alvo é {minimo} a {maximo}s). Ajuste o roteiro.")
 
+        capitulos = {"capitulos": [{"id": b["id"], "titulo": b["titulo"]} for b in rot["blocos"]]} if "titulo" in rot["blocos"][0] else {}
         grafo = ";".join(filtros) + ";" + "".join(f"[a{n}]" for n in range(len(frases)))
         grafo += (f"amix=inputs={len(frases)}:normalize=0:duration=longest,"
                   "loudnorm=I=-15:TP=-1.5:LRA=7,aresample=48000[o]")
         ent = [x for a in arqs for x in ("-i", str(a))]
         subprocess.run(["ffmpeg", "-v", "error", "-y", *ent, "-filter_complex", grafo, "-map", "[o]",
-                        "-ac", "1", "-b:a", "192k", str(RAIZ / "public/narracao.mp3")], check=True)
+                        "-ac", "1", "-b:a", "192k", str(RAIZ / f"public/{nome}.mp3")], check=True)
 
-    (RAIZ / "src/data/narracao.json").write_text(
-        json.dumps({"duracao": round(total, 3), "cenas": saida}, ensure_ascii=False, indent=2) + "\n", "utf-8")
+    (RAIZ / f"src/data/{nome}.json").write_text(
+        json.dumps({"duracao": round(total, 3), **capitulos, "cenas": saida}, ensure_ascii=False, indent=2) + "\n", "utf-8")
     todas = [p for c in saida for p in c["palavras"]]
-    (RAIZ / "public/narracao.srt").write_text("\n".join(
+    (RAIZ / f"public/{nome}.srt").write_text("\n".join(
         f"{i}\n{srt_tempo(p['inicio'])} --> {srt_tempo(p['fim'])}\n{p['texto']}\n" for i, p in enumerate(todas, 1)
     ), "utf-8")
     print(f"Narração pronta: vídeo de {total:.2f}s")

@@ -6,10 +6,10 @@ import {quandoFala} from '../tempo';
 import {Tela, TELA_H, TELA_W} from './Telefone';
 import {Toque} from './Toque';
 
-const TEXTO = 'Alguém on pra jogar ou fazer resenha hoje? 🎮🔥';
-const LETRAS = [...new Intl.Segmenter('pt-BR', {granularity: 'grapheme'}).segment(TEXTO)].map((s) => s.segment);
-const TEMAS = ['Geral', '🎬 Cinema & Séries', '🎵 Música', '🎮 Games', '📚 Livros'];
-const RESPOSTAS = [
+export const TEXTO = 'Alguém on pra jogar ou fazer resenha hoje? 🎮🔥';
+export const LETRAS = [...new Intl.Segmenter('pt-BR', {granularity: 'grapheme'}).segment(TEXTO)].map((s) => s.segment);
+export const TEMAS = ['Geral', '🎬 Cinema & Séries', '🎵 Música', '🎮 Games', '📚 Livros'];
+export const RESPOSTAS = [
   {nome: 'Bia', texto: 'Tô on! Bora 🔥', cor: '#7C5CFF'},
   {nome: 'Léo', texto: 'Abre a sala que eu entro 🎮', cor: '#1D9BF0'},
   {nome: 'Duda', texto: 'Partiu resenha 😂', cor: '#FF5C8A'},
@@ -25,7 +25,7 @@ const publica = quandoFala('post', 'publica') + 8;
 
 export const MARCOS_POST = {abre, digita, fimDigita, abreTema, escolheTema, publica, respostas: RESPOSTAS.map((_, i) => publica + 24 + i * 15)};
 
-const Avatar = ({t, cor = COR.lima, letra}: {t: number; cor?: string; letra?: string}) => (
+export const Avatar = ({t, cor = COR.lima, letra}: {t: number; cor?: string; letra?: string}) => (
   <div style={{width: t, height: t, borderRadius: '50%', flexShrink: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', background: letra ? cor : '#1C1C20', border: letra ? 'none' : `2px solid ${cor}`, color: letra ? '#fff' : cor, fontWeight: 700, fontSize: t * 0.45, boxSizing: 'border-box'}}>
     {letra ?? <User size={t * 0.55} />}
   </div>

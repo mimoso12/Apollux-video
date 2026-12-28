@@ -3,6 +3,9 @@ import {Capa} from './Capa';
 import {Reels} from './Reels';
 import {ALTURA, FPS, LARGURA} from './tema';
 import {DURACAO} from './tempo';
+import {DURACAO_YT} from './youtube/tempo';
+import {QUADROS_THUMB, Thumbnail} from './youtube/Thumbnail';
+import {YouTube} from './youtube/YouTube';
 
 export const Root = () => (
   <>
@@ -15,5 +18,15 @@ export const Root = () => (
       height={ALTURA}
     />
     <Still id="Capa" component={Capa} width={LARGURA} height={ALTURA} />
+    <Composition
+      id="ApolluxYouTube"
+      component={YouTube}
+      durationInFrames={DURACAO_YT}
+      fps={FPS}
+      width={1920}
+      height={1080}
+    />
+    {/* É uma imagem; tem duração só para poder congelar um quadro da demonstração do post. */}
+    <Composition id="ThumbnailYouTube" component={Thumbnail} durationInFrames={QUADROS_THUMB} fps={FPS} width={1920} height={1080} />
   </>
 );

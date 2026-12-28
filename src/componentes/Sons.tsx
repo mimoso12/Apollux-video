@@ -2,8 +2,8 @@ import {Audio, Sequence, staticFile} from 'remotion';
 import {inicioCena, quandoFala} from '../tempo';
 import {MARCOS_POST as P} from './DemoPost';
 
-type Som = 'whoosh' | 'whoosh-longo' | 'clique' | 'pop' | 'impacto' | 'brilho';
-type Evento = [quadro: number, som: Som, volume: number];
+export type Som = 'whoosh' | 'whoosh-longo' | 'clique' | 'pop' | 'impacto' | 'brilho';
+export type Evento = [quadro: number, som: Som, volume: number];
 
 const J = (p: string) => quandoFala('jogar', p);
 const U = (p: string): Evento => [quandoFala('universos', p) - 6, 'whoosh', 0.11];
@@ -60,13 +60,19 @@ const EVENTOS: Evento[] = [
   [quandoFala('link', 'bio') + 9, 'brilho', 0.12],
 ];
 
-export const Sons = () => (
+export const Efeitos = ({eventos}: {eventos: Evento[]}) => (
   <>
-    <Audio src={staticFile('narracao.mp3')} />
-    {EVENTOS.map(([quadro, som, volume], i) => (
+    {eventos.map(([quadro, som, volume], i) => (
       <Sequence key={i} from={quadro} durationInFrames={30} name={`sfx: ${som}`} layout="none">
         <Audio src={staticFile(`sfx/${som}.wav`)} volume={volume} />
       </Sequence>
     ))}
+  </>
+);
+
+export const Sons = () => (
+  <>
+    <Audio src={staticFile('narracao.mp3')} />
+    <Efeitos eventos={EVENTOS} />
   </>
 );

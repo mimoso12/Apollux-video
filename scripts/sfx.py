@@ -64,4 +64,31 @@ salvar("clique", 0.08, clique)
 salvar("pop", 0.18, pop)
 salvar("impacto", 0.9, impacto)
 salvar("brilho", 0.9, brilho)
+
+
+def trilha() -> None:
+    """Base ambiente em loop perfeito de 16 s (Am9, F, C, G): as caudas dão a volta no fim do arquivo."""
+    total, parte = 16 * SR, 4 * SR
+    x = [0.0] * total
+    acordes = [(110.0, 220.0, 261.63, 329.63, 493.88), (87.31, 174.61, 261.63, 349.23, 440.0),
+               (130.81, 196.0, 261.63, 329.63, 392.0), (98.0, 196.0, 246.94, 293.66, 440.0)]
+    dur = int(5.6 * SR)
+    env = [min(1, n / (1.4 * SR)) * min(1, (dur - n) / (1.8 * SR)) for n in range(dur)]
+    for i, notas in enumerate(acordes):
+        for j, f in enumerate(notas):
+            w1, w2, g = 2 * math.pi * f / SR, 2 * math.pi * f * 1.003 / SR, 0.5 if j == 0 else 0.22
+            for n in range(dur):
+                x[(i * parte + n) % total] += g * env[n] * (math.sin(w1 * n) + math.sin(w2 * n))
+        for k in range(8):  # arpejo discreto
+            f = notas[1 + k % 4] * 2
+            for n in range(int(0.9 * SR)):
+                t = n / SR
+                x[(i * parte + k * parte // 8 + n) % total] += 0.16 * math.sin(2 * math.pi * f * t) * math.exp(-t * 5) * min(1, t * 200)
+    g = 0.7 / max(map(abs, x))
+    with wave.open(str(DEST / "trilha.wav"), "wb") as w:
+        w.setparams((1, 2, SR, 0, "NONE", ""))
+        w.writeframes(b"".join(struct.pack("<h", int(v * g * 32767)) for v in x))
+
+
+trilha()
 print("SFX prontos:", ", ".join(sorted(p.name for p in DEST.glob("*.wav"))))

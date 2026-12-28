@@ -1,4 +1,7 @@
 {
+  "saida": "narracao",
+  "duracaoMin": 58,
+  "duracaoMax": 65,
   "voz": "pt-BR-ThalitaMultilingualNeural",
   "rate": "+0%",
   "pausaFrase": 0.35,

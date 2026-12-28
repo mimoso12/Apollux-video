@@ -11,7 +11,14 @@ import {
   Mic,
   Music,
   Radio,
+  Flag,
+  ListMusic,
+  MonitorUp,
+  ScrollText,
+  ShieldCheck,
   SlidersHorizontal,
+  Sparkles,
+  UserCheck,
   Users,
   Video,
 } from 'lucide-react';
@@ -31,6 +38,13 @@ const ICONES = {
   galera: Users,
   relogio: Clock,
   controle: SlidersHorizontal,
+  fila: ListMusic,
+  telaCompartilhada: MonitorUp,
+  regras: ScrollText,
+  escudo: ShieldCheck,
+  denuncia: Flag,
+  novo: Sparkles,
+  responsavel: UserCheck,
 } satisfies Record<string, LucideIcon>;
 
 export type NomeIcone = keyof typeof ICONES;

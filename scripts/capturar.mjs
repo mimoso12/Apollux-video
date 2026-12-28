@@ -1,4 +1,4 @@
-// Captura as telas reais da Apollux em resolução mobile (390x844 @3x) para public/.
+// Captura as telas reais da Apollux para public/: mobile (390x844 @3x) e desktop (1440x900 @2x, desk-*.jpg).
 // Páginas públicas: sempre. Telas internas: só com APOLLUX_EMAIL e APOLLUX_SENHA no ambiente.
 // Se uma captura falhar, a versão já salva em public/ é mantida.
 import {chromium} from 'playwright';
@@ -21,14 +21,24 @@ const contexto = await navegador.newContext({
   colorScheme: 'dark',
 });
 
+const opcoesDesktop = {
+  viewport: {width: 1440, height: 900},
+  deviceScaleFactor: 2,
+  locale: 'pt-BR',
+  timezoneId: 'America/Sao_Paulo',
+  colorScheme: 'dark',
+};
+const desktop = await navegador.newContext(opcoesDesktop);
+
 const falhas = [];
 const so = process.argv.slice(2); // opcional: npm run capturas -- tela8.png tela9.png
-const tarefa = async (arquivos, fn) => {
+const tarefa = async (arquivos, fn, ctx = contexto) => {
   if (so.length && arquivos[0] !== 'login' && !arquivos.some((a) => so.includes(a))) return;
-  const pagina = await contexto.newPage();
+  const pagina = await ctx.newPage();
   try {
     await fn(pagina, async (alvo, arquivo, opcoes = {}) => {
       const tmp = join(PUBLIC, `.tmp-${arquivo}`);
+      if (arquivo.endsWith('.jpg')) Object.assign(opcoes, {type: 'jpeg', quality: 92});
       await alvo.screenshot({path: tmp, ...opcoes});
       renameSync(tmp, join(PUBLIC, arquivo));
       console.log(`ok  ${arquivo}`);
@@ -84,6 +94,17 @@ await Promise.all([
     await p.waitForTimeout(2500);
     await foto(p, 'tela1.png');
   }),
+  tarefa(['desk-landing.jpg'], async (p, foto) => {
+    await abrir(p, '/');
+    await imagensProntas(p);
+    await p.waitForTimeout(2500);
+    await foto(p, 'desk-landing.jpg');
+  }, desktop),
+  tarefa(['desk-termos.jpg'], async (p, foto) => {
+    await abrir(p, '/termos');
+    await p.waitForTimeout(1500);
+    await foto(p, 'desk-termos.jpg');
+  }, desktop),
   tarefa(['card-disco.png'], async (p, foto) => {
     await abrir(p, '/');
     await p.waitForTimeout(1500);
@@ -98,7 +119,7 @@ await Promise.all([
   }),
 ]);
 
-const internas = ['tela2.png', 'tela3.png', 'tela4.png', 'tela6.png', 'tela7.png', 'tela8.png'];
+const internas = ['tela2.png', 'tela3.png', 'tela4.png', 'tela6.png', 'tela7.png', 'tela8.png', 'desk-feed.jpg', 'desk-catalogo.jpg', 'desk-games.jpg', 'desk-livros.jpg', 'desk-musica.jpg', 'desk-salas.jpg', 'desk-criar.jpg'];
 if (email && senha) {
   await tarefa(['login'], async (p) => {
     await abrir(p, '/');
@@ -172,18 +193,57 @@ if (email && senha) {
         await foto(p, 'tela8.png');
       }),
     ]);
+    const logado = await navegador.newContext({...opcoesDesktop, storageState: await contexto.storageState()});
+    const simples = (arquivo, rota, texto, rolar = 0) =>
+      tarefa([arquivo], async (p, foto) => {
+        await abrir(p, rota);
+        await p.getByText(texto).first().waitFor({timeout: 30_000});
+        if (rolar) {
+          await p.mouse.move(850, 600);
+          await p.mouse.wheel(0, rolar);
+        }
+        await p.waitForTimeout(3000);
+        await imagensProntas(p);
+        await esconderContador(p);
+        await foto(p, arquivo);
+      }, logado);
+    await Promise.all([
+      simples('desk-feed.jpg', '/feed', 'Atualizar publicações'),
+      simples('desk-catalogo.jpg', '/feed?view=catalog', 'Duna: Parte Três', 260),
+      simples('desk-games.jpg', '/games', 'Grand Theft Auto V'),
+      simples('desk-livros.jpg', '/books', 'Frankenstein', 480),
+      simples('desk-musica.jpg', '/music', 'Resenha 011'),
+    ]);
+    await Promise.all([
+      simples('desk-salas.jpg', '/rooms', 'Entrar na sala'),
+      tarefa(['desk-criar.jpg'], async (p, foto) => {
+        await abrir(p, '/rooms');
+        await p.getByText('Entrar na sala').first().waitFor({timeout: 30_000});
+        await p.getByText('Criar sala', {exact: true}).first().click();
+        const modal = p.getByRole('dialog');
+        await modal.getByPlaceholder(/lançamento de sexta/).fill('Resenha & Game da Nova Geração');
+        await modal.getByText('Games', {exact: true}).click({timeout: 8000});
+        await p.evaluate(() => document.activeElement?.blur());
+        await p.waitForTimeout(1500);
+        await esconderContador(p);
+        await foto(p, 'desk-criar.jpg');
+      }, logado),
+    ]);
   }
 } else {
   console.log('APOLLUX_EMAIL/APOLLUX_SENHA ausentes: mantendo as telas internas já salvas.');
 }
 await navegador.close();
 
-// As capturas sala-*.png vêm de uma sala real aberta uma única vez; não são refeitas aqui.
+// As capturas sala-*.png e desk-sala.jpg vêm de uma sala real aberta uma única vez; não são refeitas aqui.
 const necessarias = [
   'sala-lista.png',
   'sala-palco.png',
   'sala-controles.png',
   'sala-chat.png',
+  'desk-sala.jpg',
+  'desk-landing.jpg',
+  'desk-termos.jpg',
   'tela1.png', 'card-disco.png', ...internas];
 const ausentes = necessarias.filter((a) => !existsSync(join(PUBLIC, a)));
 if (ausentes.length) {
