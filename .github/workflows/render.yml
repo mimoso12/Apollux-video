@@ -1,0 +1,82 @@
+name: Renderizar Reels
+
+on:
+  workflow_dispatch:
+  push:
+    paths-ignore: ['**.md']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: render-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+          cache: pip
+
+      - name: Instalar FFmpeg
+        run: command -v ffmpeg || (sudo apt-get update && sudo apt-get install -y ffmpeg)
+
+      - name: Instalar dependências
+        run: |
+          npm ci
+          pip install -r requirements.txt
+          npx playwright install --with-deps chromium
+          npx remotion browser ensure
+
+      # Se o site ou o edge-tts estiverem fora do ar, usa os assets versionados.
+      - name: Capturar telas do site
+        run: npm run capturas
+
+      - name: Gerar narração e legendas
+        run: |
+          npm run narracao || {
+            echo "::warning::edge-tts indisponível; usando a narração salva no repositório."
+            git checkout -- public/narracao.mp3 public/narracao.srt src/data/narracao.json
+          }
+
+      - name: Gerar efeitos sonoros
+        run: npm run sfx
+
+      - name: Checar tipos
+        run: npm run typecheck
+
+      - name: Renderizar vídeo e capa
+        run: npm run render
+
+      - name: Conferir arquivos
+        run: |
+          dim() { ffprobe -v error -select_streams v:0 -show_entries stream=width,height,r_frame_rate -of csv=p=0 "$1"; }
+          test "$(dim out/apollux-reels.mp4)" = "1080,1920,30/1"
+          dim out/capa.png | grep -q '^1080,1920'
+          D=$(ffprobe -v error -show_entries format=duration -of csv=p=0 out/apollux-reels.mp4)
+          echo "Duração: ${D}s"
+          awk -v d="$D" 'BEGIN {exit !(d >= 17.9 && d <= 22.1)}'
+
+      # archive: false entrega o arquivo direto, sem .zip (melhor para baixar no celular).
+      - uses: actions/upload-artifact@v7
+        with:
+          path: out/apollux-reels.mp4
+          archive: false
+          if-no-files-found: error
+
+      - uses: actions/upload-artifact@v7
+        with:
+          path: out/capa.png
+          archive: false
+          if-no-files-found: error

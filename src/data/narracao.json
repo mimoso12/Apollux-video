@@ -1,0 +1,320 @@
+{
+  "duracao": 21.793,
+  "cenas": [
+    {
+      "id": "gancho",
+      "palavras": [
+        {
+          "texto": "Você",
+          "inicio": 0.19,
+          "fim": 0.547
+        },
+        {
+          "texto": "ainda",
+          "inicio": 0.559,
+          "fim": 0.857
+        },
+        {
+          "texto": "vive",
+          "inicio": 0.869,
+          "fim": 1.095
+        },
+        {
+          "texto": "cinema,",
+          "inicio": 1.107,
+          "fim": 1.523
+        },
+        {
+          "texto": "música,",
+          "inicio": 1.738,
+          "fim": 2.131
+        },
+        {
+          "texto": "games",
+          "inicio": 2.369,
+          "fim": 2.714
+        },
+        {
+          "texto": "e",
+          "inicio": 2.726,
+          "fim": 2.833
+        },
+        {
+          "texto": "livros",
+          "inicio": 2.845,
+          "fim": 3.19
+        },
+        {
+          "texto": "sozinho?",
+          "inicio": 3.202,
+          "fim": 3.761
+        }
+      ]
+    },
+    {
+      "id": "apresentacao",
+      "palavras": [
+        {
+          "texto": "Apollux",
+          "inicio": 4.101,
+          "fim": 4.637
+        },
+        {
+          "texto": "é",
+          "inicio": 4.649,
+          "fim": 4.828
+        },
+        {
+          "texto": "a",
+          "inicio": 4.84,
+          "fim": 4.875
+        },
+        {
+          "texto": "rede",
+          "inicio": 4.887,
+          "fim": 5.149
+        },
+        {
+          "texto": "social",
+          "inicio": 5.161,
+          "fim": 5.613
+        },
+        {
+          "texto": "em",
+          "inicio": 5.625,
+          "fim": 5.732
+        },
+        {
+          "texto": "tempo",
+          "inicio": 5.744,
+          "fim": 6.018
+        },
+        {
+          "texto": "real",
+          "inicio": 6.03,
+          "fim": 6.351
+        },
+        {
+          "texto": "pra",
+          "inicio": 6.363,
+          "fim": 6.494
+        },
+        {
+          "texto": "viver",
+          "inicio": 6.506,
+          "fim": 6.792
+        },
+        {
+          "texto": "cultura",
+          "inicio": 6.804,
+          "fim": 7.232
+        },
+        {
+          "texto": "pop",
+          "inicio": 7.244,
+          "fim": 7.542
+        },
+        {
+          "texto": "junto.",
+          "inicio": 7.554,
+          "fim": 7.947
+        }
+      ]
+    },
+    {
+      "id": "disco",
+      "palavras": [
+        {
+          "texto": "Ouça",
+          "inicio": 8.287,
+          "fim": 8.62
+        },
+        {
+          "texto": "música",
+          "inicio": 8.632,
+          "fim": 9.096
+        },
+        {
+          "texto": "junto",
+          "inicio": 9.108,
+          "fim": 9.418
+        },
+        {
+          "texto": "no",
+          "inicio": 9.43,
+          "fim": 9.537
+        },
+        {
+          "texto": "Disco",
+          "inicio": 9.549,
+          "fim": 9.87
+        },
+        {
+          "texto": "Voador.",
+          "inicio": 9.882,
+          "fim": 10.322
+        }
+      ]
+    },
+    {
+      "id": "cinema",
+      "palavras": [
+        {
+          "texto": "Comente",
+          "inicio": 10.662,
+          "fim": 11.103
+        },
+        {
+          "texto": "filmes",
+          "inicio": 11.115,
+          "fim": 11.412
+        },
+        {
+          "texto": "e",
+          "inicio": 11.424,
+          "fim": 11.543
+        },
+        {
+          "texto": "séries",
+          "inicio": 11.555,
+          "fim": 11.972
+        },
+        {
+          "texto": "com",
+          "inicio": 11.984,
+          "fim": 12.15
+        },
+        {
+          "texto": "quem",
+          "inicio": 12.162,
+          "fim": 12.4
+        },
+        {
+          "texto": "tá",
+          "inicio": 12.412,
+          "fim": 12.555
+        },
+        {
+          "texto": "assistindo",
+          "inicio": 12.567,
+          "fim": 13.031
+        },
+        {
+          "texto": "agora.",
+          "inicio": 13.043,
+          "fim": 13.424
+        }
+      ]
+    },
+    {
+      "id": "salas",
+      "palavras": [
+        {
+          "texto": "Entre",
+          "inicio": 13.764,
+          "fim": 14.062
+        },
+        {
+          "texto": "em",
+          "inicio": 14.074,
+          "fim": 14.157
+        },
+        {
+          "texto": "salas",
+          "inicio": 14.169,
+          "fim": 14.502
+        },
+        {
+          "texto": "ao",
+          "inicio": 14.514,
+          "fim": 14.729
+        },
+        {
+          "texto": "vivo",
+          "inicio": 14.74,
+          "fim": 15.026
+        },
+        {
+          "texto": "com",
+          "inicio": 15.038,
+          "fim": 15.217
+        },
+        {
+          "texto": "voz",
+          "inicio": 15.229,
+          "fim": 15.431
+        },
+        {
+          "texto": "e",
+          "inicio": 15.443,
+          "fim": 15.586
+        },
+        {
+          "texto": "vídeo.",
+          "inicio": 15.598,
+          "fim": 15.955
+        }
+      ]
+    },
+    {
+      "id": "cta",
+      "palavras": [
+        {
+          "texto": "Acesse",
+          "inicio": 16.295,
+          "fim": 16.795
+        },
+        {
+          "texto": "apollux.com.br",
+          "inicio": 16.807,
+          "fim": 18.616
+        },
+        {
+          "texto": "pelo",
+          "inicio": 18.628,
+          "fim": 18.819
+        },
+        {
+          "texto": "link",
+          "inicio": 18.83,
+          "fim": 19.14
+        },
+        {
+          "texto": "na",
+          "inicio": 19.152,
+          "fim": 19.247
+        },
+        {
+          "texto": "bio",
+          "inicio": 19.259,
+          "fim": 19.509
+        },
+        {
+          "texto": "e",
+          "inicio": 19.521,
+          "fim": 19.592
+        },
+        {
+          "texto": "crie",
+          "inicio": 19.604,
+          "fim": 19.854
+        },
+        {
+          "texto": "sua",
+          "inicio": 19.866,
+          "fim": 20.092
+        },
+        {
+          "texto": "conta",
+          "inicio": 20.104,
+          "fim": 20.426
+        },
+        {
+          "texto": "agora.",
+          "inicio": 20.438,
+          "fim": 20.783
+        }
+      ]
+    }
+  ]
+}

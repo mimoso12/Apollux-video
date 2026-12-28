@@ -1,0 +1,14 @@
+{
+  "voz": "pt-BR-AntonioNeural",
+  "rate": "+5%",
+  "pausa": 0.14,
+  "final": 0.85,
+  "cenas": [
+    {"id": "gancho", "texto": "Você ainda vive cinema, música, games e livros sozinho?"},
+    {"id": "apresentacao", "texto": "Apollux é a rede social em tempo real pra viver cultura pop junto."},
+    {"id": "disco", "texto": "Ouça música junto no Disco Voador."},
+    {"id": "cinema", "texto": "Comente filmes e séries com quem tá assistindo agora."},
+    {"id": "salas", "texto": "Entre em salas ao vivo com voz e vídeo."},
+    {"id": "cta", "texto": "Acesse {apollux.com.br|Apollux ponto com ponto bê érre} pelo link na bio e crie sua conta agora."}
+  ]
+}

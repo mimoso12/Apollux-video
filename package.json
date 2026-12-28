@@ -1,0 +1,30 @@
+{
+  "name": "apollux-reels",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Reels de lançamento da Apollux feito em Remotion",
+  "scripts": {
+    "studio": "remotion studio",
+    "capturas": "node scripts/capturar.mjs",
+    "narracao": "python3 scripts/narracao.py",
+    "sfx": "python3 scripts/sfx.py",
+    "typecheck": "tsc --noEmit",
+    "render:video": "remotion render ApolluxReels out/apollux-reels.mp4",
+    "render:capa": "remotion still Capa out/capa.png",
+    "render": "npm run render:video && npm run render:capa"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.552",
+    "@remotion/fonts": "4.0.552",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.552"
+  },
+  "devDependencies": {
+    "@fontsource-variable/plus-jakarta-sans": "6.0.1",
+    "@fontsource-variable/space-grotesk": "6.0.1",
+    "@types/react": "19.3.4",
+    "playwright": "1.63.0",
+    "typescript": "5.9.3"
+  }
+}
