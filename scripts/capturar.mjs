@@ -84,18 +84,17 @@ await Promise.all([
     await p.waitForTimeout(2500);
     await foto(p, 'tela1.png');
   }),
-  tarefa(['card-disco.png', 'card-salas.png'], async (p, foto) => {
+  tarefa(['card-disco.png'], async (p, foto) => {
     await abrir(p, '/');
     await p.waitForTimeout(1500);
-    const salas = await card(p, 'Salas ao vivo');
-    await salas.scrollIntoViewIfNeeded();
-    await imagensProntas(p);
-    await p.waitForTimeout(1000);
-    await foto(salas, 'card-salas.png');
     await p.getByText('Ouvir', {exact: true}).first().click();
     await p.getByText('Tocando', {exact: true}).waitFor();
     await p.waitForTimeout(1500);
-    await foto(await card(p, 'Disco Voador'), 'card-disco.png');
+    const disco = await card(p, 'Disco Voador');
+    // O equalizador animado é posicionado sobre esta imagem: só serve o layout de 358x458.
+    const {width, height} = await disco.boundingBox();
+    if (Math.abs(width - 358) > 1 || Math.abs(height - 458) > 1) throw new Error(`layout diferente (${width}x${height})`);
+    await foto(disco, 'card-disco.png');
   }),
 ]);
 
@@ -185,7 +184,7 @@ const necessarias = [
   'sala-palco.png',
   'sala-controles.png',
   'sala-chat.png',
-  'tela1.png', 'card-disco.png', 'card-salas.png', ...internas];
+  'tela1.png', 'card-disco.png', ...internas];
 const ausentes = necessarias.filter((a) => !existsSync(join(PUBLIC, a)));
 if (ausentes.length) {
   console.error(`Faltam telas em public/: ${ausentes.join(', ')}`);
