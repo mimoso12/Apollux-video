@@ -4,6 +4,7 @@ import {Reels} from './Reels';
 import {ALTURA, FPS, LARGURA} from './tema';
 import {DURACAO} from './tempo';
 import {DURACAO_YT} from './youtube/tempo';
+import {AnoDoCinema} from './posts/AnoDoCinema';
 import {AnoNovo, FelizAnoNovo, TOTAL} from './posts/AnoNovo';
 import {Banner, BANNER} from './youtube/Banner';
 import {QUADROS_THUMB, Thumbnail} from './youtube/Thumbnail';
@@ -34,5 +35,6 @@ export const Root = () => (
     {/* Carrossel do Instagram: um quadro por imagem. */}
     <Composition id="PostAnoNovo" component={AnoNovo} durationInFrames={TOTAL} fps={FPS} width={1080} height={1350} />
     <Still id="PostFelizAnoNovo" component={FelizAnoNovo} width={1080} height={1350} />
+    <Still id="PostAnoDoCinema" component={AnoDoCinema} width={1080} height={1350} />
   </>
 );
