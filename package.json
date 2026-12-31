@@ -16,6 +16,7 @@
     "render:video-youtube": "remotion render ApolluxYouTube out/apollux-youtube.mp4",
     "render:thumbnail": "remotion still ThumbnailYouTube out/thumbnail-youtube.png",
     "render:banner": "remotion still BannerYouTube out/banner-youtube.png",
+    "render:ano-novo": "remotion render PostAnoNovo out/ano-novo --sequence --image-format=png --image-sequence-pattern=ano-novo-[frame].[ext] --muted",
     "render:youtube": "npm run render:video-youtube && npm run render:thumbnail"
   },
   "dependencies": {

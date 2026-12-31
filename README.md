@@ -7,7 +7,7 @@ Dois vídeos feitos em [Remotion](https://remotion.dev), com telas reais de [apo
 | `ApolluxReels` + `Capa` | 1080x1920, 30 fps | 58 a 65 s | `apollux-reels.mp4`, `capa.png` |
 | `ApolluxYouTube` + `ThumbnailYouTube` | 1920x1080, 30 fps | 2:00 a 2:30 | `apollux-youtube.mp4`, `thumbnail-youtube.png` |
 
-O banner do canal (`BannerYouTube`, 2560x1440) sai com `npm run render:banner`.
+O banner do canal (`BannerYouTube`, 2560x1440) sai com `npm run render:banner`, e o carrossel de Ano Novo do Instagram (`PostAnoNovo`, 5 imagens 1080x1350) com `npm run render:ano-novo`.
 
 ## Baixar pelo celular
 
