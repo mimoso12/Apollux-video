@@ -17,6 +17,7 @@
     "render:thumbnail": "remotion still ThumbnailYouTube out/thumbnail-youtube.png",
     "render:banner": "remotion still BannerYouTube out/banner-youtube.png",
     "render:ano-novo": "remotion render PostAnoNovo out/ano-novo --sequence --image-format=png --image-sequence-pattern=ano-novo-[frame].[ext] --muted",
+    "render:feliz-ano-novo": "remotion still PostFelizAnoNovo out/feliz-ano-novo.png",
     "render:youtube": "npm run render:video-youtube && npm run render:thumbnail"
   },
   "dependencies": {

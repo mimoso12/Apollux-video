@@ -61,7 +61,7 @@ const Capa = () => (
       <div style={{padding: '16px 34px', borderRadius: 99, background: '#1C1C20', border: '2px solid #3F3F46', color: '#A1A1AA', fontFamily: CORPO, fontWeight: 600, fontSize: 38}}>2026 saiu do chat</div>
     </div>
     <div style={{position: 'absolute', left: 0, right: 0, top: 500, height: 370, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 10, fontSize: 420, lineHeight: 1, letterSpacing: '-0.05em', textShadow: '0 0 90px rgba(212,255,0,0.35)'}}>
-      <span>2</span><Vinil t={296} giro={-14} /><span style={{marginLeft: 6}}>27</span>
+      <span>2</span><Vinil t={296} giro={-14} /><span style={{marginLeft: -16}}>27</span>
     </div>
     <div style={{position: 'absolute', left: 0, right: 0, top: 885, textAlign: 'center', fontSize: 112, letterSpacing: '-0.05em', color: COR.lima}}>entrou no chat</div>
   </Base>
@@ -149,3 +149,25 @@ export const AnoNovo = () => {
   const Slide = SLIDES[useCurrentFrame()];
   return <Slide />;
 };
+
+/** Post único, institucional. */
+export const FelizAnoNovo = () => (
+  <AbsoluteFill style={{background: COR.fundo, color: '#fff', fontFamily: TITULO, fontWeight: 700, textAlign: 'center'}}>
+    <AbsoluteFill style={{background: 'radial-gradient(ellipse 80% 42% at 50% 45%, rgba(212,255,0,0.2), transparent)'}} />
+    <Fogos lista={[[170, 215, 130, COR.lima], [905, 200, 150, COR.lima], [110, 930, 70, ROXO], [975, 925, 75, ROSA]]} opacidade={0.85} />
+    <div style={{position: 'absolute', left: 0, right: 0, top: 110, display: 'flex', justifyContent: 'center', alignItems: 'center', gap: 20, fontSize: 68, lineHeight: 1, letterSpacing: '-0.045em'}}>
+      <Simbolo altura={70} cor={COR.lima} /><span style={{paddingBottom: 6}}>apollux</span>
+    </div>
+    <div style={{position: 'absolute', left: 0, right: 0, top: 345, fontSize: 112, lineHeight: 1, letterSpacing: '-0.05em', color: COR.lima}}>Feliz ano novo</div>
+    <div style={{position: 'absolute', left: 0, right: 0, top: 465, height: 370, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 10, fontSize: 410, lineHeight: 1, letterSpacing: '-0.05em', textShadow: '0 0 90px rgba(212,255,0,0.35)'}}>
+      <span>2</span><Vinil t={288} giro={-14} /><span style={{marginLeft: -16}}>27</span>
+    </div>
+    <div style={{position: 'absolute', left: 0, right: 0, top: 880, fontSize: 70, lineHeight: 1.12, letterSpacing: '-0.04em'}}>
+      Menos scroll.<br />Mais <span style={{color: COR.lima}}>resenha.</span>
+    </div>
+    <div style={{position: 'absolute', left: 0, right: 0, top: 1075, fontFamily: CORPO, fontWeight: 500, fontSize: 39, lineHeight: 1.4, color: '#D4D4D8'}}>
+      Que não falte som, play e gente boa<br />do teu lado esse ano. Tamo junto 💚
+    </div>
+    <div style={{position: 'absolute', left: 0, right: 0, bottom: 66, fontFamily: CORPO, fontWeight: 600, fontSize: 32, color: '#A1A1AA'}}>apollux.com.br</div>
+  </AbsoluteFill>
+);
