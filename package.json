@@ -1,0 +1,39 @@
+{
+  "name": "apollux-reels",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Vídeos de lançamento da Apollux (Reels e YouTube) feitos em Remotion",
+  "scripts": {
+    "studio": "remotion studio",
+    "capturas": "node scripts/capturar.mjs",
+    "narracao": "python3 scripts/narracao.py roteiro.json",
+    "narracao:youtube": "python3 scripts/narracao.py roteiro-youtube.json",
+    "sfx": "python3 scripts/sfx.py",
+    "typecheck": "tsc --noEmit",
+    "render:video": "remotion render ApolluxReels out/apollux-reels.mp4",
+    "render:capa": "remotion still Capa out/capa.png",
+    "render": "npm run render:video && npm run render:capa",
+    "render:video-youtube": "remotion render ApolluxYouTube out/apollux-youtube.mp4",
+    "render:thumbnail": "remotion still ThumbnailYouTube out/thumbnail-youtube.png",
+    "render:banner": "remotion still BannerYouTube out/banner-youtube.png",
+    "render:ano-novo": "remotion render PostAnoNovo out/ano-novo --sequence --image-format=png --image-sequence-pattern=ano-novo-[frame].[ext] --muted",
+    "render:feliz-ano-novo": "remotion still PostFelizAnoNovo out/feliz-ano-novo.png",
+    "render:ano-do-cinema": "remotion still PostAnoDoCinema out/ano-do-cinema.png --scale=2",
+    "render:youtube": "npm run render:video-youtube && npm run render:thumbnail"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.552",
+    "@remotion/fonts": "4.0.552",
+    "lucide-react": "1.96.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.552"
+  },
+  "devDependencies": {
+    "@fontsource-variable/plus-jakarta-sans": "6.0.1",
+    "@fontsource-variable/space-grotesk": "6.0.1",
+    "@types/react": "19.3.4",
+    "playwright": "1.63.0",
+    "typescript": "5.9.3"
+  }
+}

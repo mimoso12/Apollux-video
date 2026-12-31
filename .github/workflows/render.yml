@@ -1,0 +1,103 @@
+name: Renderizar vídeos
+
+on:
+  workflow_dispatch:
+  push:
+    paths-ignore: ['**.md']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: render-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  render:
+    name: ${{ matrix.nome }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - nome: Reels
+            narracao: narracao
+            render: render
+            video: apollux-reels.mp4
+            imagem: capa.png
+            dimensao: '1080,1920'
+            minimo: 57.9
+            maximo: 65.1
+          - nome: YouTube
+            narracao: narracao:youtube
+            render: render:youtube
+            video: apollux-youtube.mp4
+            imagem: thumbnail-youtube.png
+            dimensao: '1920,1080'
+            minimo: 119.9
+            maximo: 150.1
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+          cache: pip
+
+      - name: Instalar FFmpeg
+        run: command -v ffmpeg || (sudo apt-get update && sudo apt-get install -y ffmpeg)
+
+      - name: Instalar dependências
+        run: |
+          npm ci
+          pip install -r requirements.txt
+          npx playwright install --with-deps chromium
+          npx remotion browser ensure
+
+      # Se o site ou o edge-tts estiverem fora do ar, usa os assets versionados.
+      - name: Capturar telas do site
+        run: npm run capturas
+
+      - name: Gerar narração e legendas
+        run: |
+          npm run ${{ matrix.narracao }} || {
+            echo "::warning::edge-tts indisponível; usando a narração salva no repositório."
+            git checkout -- public/narracao*.mp3 public/narracao*.srt src/data/
+          }
+
+      - name: Gerar efeitos sonoros
+        run: npm run sfx
+
+      - name: Checar tipos
+        run: npm run typecheck
+
+      - name: Renderizar vídeo e capa
+        run: npm run ${{ matrix.render }}
+
+      - name: Conferir arquivos
+        run: |
+          dim() { ffprobe -v error -select_streams v:0 -show_entries stream=width,height,r_frame_rate -of csv=p=0 "$1"; }
+          test "$(dim out/${{ matrix.video }})" = "${{ matrix.dimensao }},30/1"
+          dim out/${{ matrix.imagem }} | grep -q '^${{ matrix.dimensao }}'
+          D=$(ffprobe -v error -show_entries format=duration -of csv=p=0 out/${{ matrix.video }})
+          echo "Duração: ${D}s"
+          awk -v d="$D" 'BEGIN {exit !(d >= ${{ matrix.minimo }} && d <= ${{ matrix.maximo }})}'
+
+      # archive: false entrega o arquivo direto, sem .zip (melhor para baixar no celular).
+      - uses: actions/upload-artifact@v7
+        with:
+          path: out/${{ matrix.video }}
+          archive: false
+          if-no-files-found: error
+
+      - uses: actions/upload-artifact@v7
+        with:
+          path: out/${{ matrix.imagem }}
+          archive: false
+          if-no-files-found: error

@@ -1,0 +1,53 @@
+{
+  "saida": "narracao",
+  "duracaoMin": 58,
+  "duracaoMax": 65,
+  "voz": "pt-BR-ThalitaMultilingualNeural",
+  "rate": "+0%",
+  "pausaFrase": 0.35,
+  "pausaBloco": 0.6,
+  "final": 1.2,
+  "blocos": [
+    {
+      "id": "gancho",
+      "frases": [
+        {"id": "passado", "pitch": "+0Hz", "texto": "As redes sociais antigas pararam no tempo."},
+        {"id": "ruido", "pitch": "-3Hz", "texto": "É muito ruído, muito algoritmo, e no fim você tá ali, rolando a tela sozinho."}
+      ]
+    },
+    {
+      "id": "manifesto",
+      "frases": [
+        {"id": "marca", "pitch": "+3Hz", "texto": "Por isso nasceu a Apollux, a rede social para a nova geração."},
+        {"id": "vivo", "pitch": "+0Hz", "texto": "Um espaço vivo, em tempo real, sem algoritmo ultrapassado."},
+        {"id": "universos", "pitch": "+2Hz", "texto": "Música, cinema, games, livros e conversa, tudo no mesmo lugar."}
+      ]
+    },
+    {
+      "id": "tour",
+      "frases": [
+        {"id": "disco", "pitch": "+0Hz", "texto": "No Disco Voador, você dá o play e a galera ouve junto, na mesma hora."},
+        {"id": "jogar", "pitch": "+4Hz", "texto": "Quer jogar junto? Abre uma sala ao vivo, com voz e vídeo, e chama todo mundo."},
+        {"id": "resenha", "pitch": "+1Hz", "texto": "Quer só fazer resenha? É ali mesmo, sem trocar de aplicativo."},
+        {"id": "saiu", "pitch": "+3Hz", "texto": "Saiu filme, série, game ou livro novo?"},
+        {"id": "comenta", "pitch": "+0Hz", "texto": "Comenta na hora, com quem tá online agora."},
+        {"id": "post", "pitch": "+3Hz", "texto": "Quer chamar a galera? Escreve, escolhe o tema, e publica."},
+        {"id": "resposta", "pitch": "+0Hz", "texto": "Pronto, a conversa já começa na hora."}
+      ]
+    },
+    {
+      "id": "comunidade",
+      "frases": [
+        {"id": "controle", "pitch": "-2Hz", "texto": "Aqui, quem controla a experiência é você."},
+        {"id": "vibe", "pitch": "+1Hz", "texto": "Você escolhe o que quer ver, e vive o momento junto com quem tem a mesma vibe."}
+      ]
+    },
+    {
+      "id": "cta",
+      "frases": [
+        {"id": "comeco", "pitch": "+3Hz", "texto": "A Apollux tá só começando. Entra agora, logo no começo."},
+        {"id": "link", "pitch": "+0Hz", "texto": "Acessa {apollux.com.br|apollux ponto com ponto br}, pelo link na bio."}
+      ]
+    }
+  ]
+}

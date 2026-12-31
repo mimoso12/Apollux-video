@@ -1,0 +1,74 @@
+{
+  "saida": "narracao-youtube",
+  "duracaoMin": 120,
+  "duracaoMax": 150,
+  "voz": "pt-BR-ThalitaMultilingualNeural",
+  "rate": "+0%",
+  "pausaFrase": 0.45,
+  "pausaBloco": 1.2,
+  "final": 3.0,
+  "blocos": [
+    {
+      "id": "abertura",
+      "titulo": "O problema",
+      "frases": [
+        {"id": "repara", "pitch": "+0Hz", "texto": "Abre qualquer rede social agora, e repara numa coisa."},
+        {"id": "frio", "pitch": "-2Hz", "texto": "O feed é frio, o algoritmo decide tudo por você, e cada post parece um anúncio."},
+        {"id": "horas", "pitch": "-3Hz", "texto": "Você passa horas ali, vendo a vida dos outros passar, sem conversar com ninguém."},
+        {"id": "cansou", "pitch": "+1Hz", "texto": "A nova geração cansou disso."}
+      ]
+    },
+    {
+      "id": "apresentacao",
+      "titulo": "O que é a Apollux",
+      "frases": [
+        {"id": "nasceu", "pitch": "+3Hz", "texto": "Foi pra mudar essa história que nasceu a Apollux, a rede social em tempo real para a nova geração."},
+        {"id": "lugar", "pitch": "+0Hz", "texto": "É o lugar onde música, cinema, games, livros e conversa acontecem ao vivo, no mesmo espaço."},
+        {"id": "assunto", "pitch": "+1Hz", "texto": "Nada de um aplicativo pra cada coisa. Aqui, o que você ouve, assiste, joga e lê vira assunto, na hora."},
+        {"id": "dentro", "pitch": "+3Hz", "texto": "Vem ver como é por dentro."}
+      ]
+    },
+    {
+      "id": "feed",
+      "titulo": "Feed em tempo real",
+      "frases": [
+        {"id": "abas", "pitch": "+0Hz", "texto": "Esse é o feed. Você escolhe se quer ver o que combina com você, quem você segue, ou o que acabou de sair."},
+        {"id": "postar", "pitch": "+2Hz", "texto": "Pra postar, é rapidinho. Clica em postar, escreve o que tá na cabeça, escolhe o tema, e publica."},
+        {"id": "pronto", "pitch": "+3Hz", "texto": "Pronto. A galera já pode curtir e responder, na hora."},
+        {"id": "catalogo", "pitch": "+0Hz", "texto": "E assunto não falta. Tem filme, série, game, álbum e livro, tudo ali do lado."},
+        {"id": "opiniao", "pitch": "+1Hz", "texto": "Gostou de algum? Deixa a sua opinião, e ela vai direto pro feed, pra quem tá online agora."}
+      ]
+    },
+    {
+      "id": "disco",
+      "titulo": "Disco Voador",
+      "frases": [
+        {"id": "conhece", "pitch": "+4Hz", "texto": "Agora, conhece o Disco Voador."},
+        {"id": "play", "pitch": "+0Hz", "texto": "Você escolhe uma faixa, dá o play, e todo mundo ouve junto, no mesmo instante."},
+        {"id": "fila", "pitch": "+1Hz", "texto": "Dá pra montar a fila, descobrir som novo, e comentar a música com a galera."},
+        {"id": "trilha", "pitch": "+2Hz", "texto": "E o melhor: a trilha vai com você. Começa no feed, e continua tocando quando você entra numa sala."}
+      ]
+    },
+    {
+      "id": "salas",
+      "titulo": "Salas ao vivo",
+      "frases": [
+        {"id": "acontece", "pitch": "+3Hz", "texto": "E por falar em sala, é aqui que a resenha acontece."},
+        {"id": "criar", "pitch": "+0Hz", "texto": "Você dá um nome, escolhe o tema, e em poucos segundos a sua sala tá no ar."},
+        {"id": "palco", "pitch": "+1Hz", "texto": "Lá dentro tem palco com voz e vídeo, tem plateia, e tem chat com reação ao vivo."},
+        {"id": "jogar", "pitch": "+3Hz", "texto": "Quer jogar junto com os amigos? Chama todo mundo, e compartilha a tela."},
+        {"id": "ideia", "pitch": "+0Hz", "texto": "Quer só fazer aquela resenha? Puxa o assunto, e fica à vontade."}
+      ]
+    },
+    {
+      "id": "seguranca",
+      "titulo": "Segurança e convite",
+      "frases": [
+        {"id": "regras", "pitch": "-1Hz", "texto": "Tudo isso num ambiente organizado, com regras claras e canal de denúncia."},
+        {"id": "menores", "pitch": "-1Hz", "texto": "De {13|treze} a {15|quinze} anos, a conta precisa da autorização do responsável. E pra subir no palco, tem que comprovar a idade."},
+        {"id": "marca", "pitch": "+3Hz", "texto": "Essa é a Apollux, a rede social da nova geração."},
+        {"id": "acessa", "pitch": "+0Hz", "texto": "Acessa {apollux.com.br|apollux ponto com ponto br}, no link da descrição, e cria a sua conta de graça."}
+      ]
+    }
+  ]
+}
